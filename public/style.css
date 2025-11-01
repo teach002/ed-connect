@@ -1,0 +1,864 @@
+/* ==============================
+   🎨 Ed Connect — Modern Style
+   Talipapa High School, Caloocan City
+   Version: 8.1 (Final Optimized)
+   ============================== */
+
+:root {
+  --bg: #f7faff;
+  --card-bg: #ffffff;
+  --text: #1a1a1a;
+  --muted: #6b7280;
+  --accent: #2563eb;
+  --accent-warm: #ff7a59;
+  --radius: 16px;
+  --shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+  --transition: 0.35s ease;
+  --font-sans: "Inter", "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+}
+
+/* ==============================
+   Base
+   ============================== */
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: var(--font-sans);
+  background: linear-gradient(135deg, #ecf5ff 0%, #f8faff 100%);
+  color: var(--text);
+  transition: all var(--transition);
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 1px 1px, rgba(37, 99, 235, 0.1) 1px, transparent 0);
+  background-size: 40px 40px;
+  opacity: 0.25;
+  z-index: -1;
+}
+
+/* ==============================
+   Layout
+   ============================== */
+.app {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 100%;
+  padding: 28px 18px;
+  box-sizing: border-box;
+}
+
+.shell {
+  width: 1100px;
+  max-width: 96vw;
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow);
+  position: relative;
+  z-index: 2;
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(37, 99, 235, 0.06);
+}
+
+/* ==============================
+   Header & Navigation
+   ============================== */
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.logo-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-banner {
+  height: 64px;
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+}
+
+.crest {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+nav.top {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+nav.top button {
+  background: transparent;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  color: rgba(10, 10, 10, 0.85);
+  transition: background 0.25s;
+}
+
+nav.top button:hover {
+  background: rgba(37, 99, 235, 0.1);
+}
+
+nav.top button.active {
+  background: rgba(37, 99, 235, 0.12);
+  color: #2563eb;
+  font-weight: 700;
+  box-shadow: inset 0 0 0 2px rgba(37, 99, 235, 0.1);
+  border-radius: 10px;
+  transition: all 0.25s ease;
+}
+
+/* ==============================
+   Accessibility Panel
+   ============================== */
+.access-btn {
+  position: fixed;
+  left: 18px;
+  top: 18px;
+  background: var(--card-bg);
+  border-radius: 10px;
+  padding: 8px 10px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  z-index: 1000;
+  transition: transform 0.2s;
+}
+.access-btn:hover { transform: scale(1.05); }
+
+.access-panel {
+  position: fixed;
+  left: 18px;
+  top: 70px;
+  width: 320px;
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: var(--shadow);
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 1000;
+}
+.access-panel.open { display: flex; }
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 0;
+}
+
+/* ♿ Accessibility Toggle Button — Enlarged & Improved */
+.access-btn {
+  position: fixed;
+  left: 20px;
+  top: 20px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #111;
+  border-radius: 16px;
+  padding: 14px 22px; /* doubled size */
+  font-size: 18px; /* larger text */
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.access-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+/* Theme-aware styles */
+body[data-theme="dark"] .access-btn {
+  background: rgba(30, 41, 59, 0.95);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+body[data-theme="warm"] .access-btn {
+  background: rgba(255, 248, 235, 0.95);
+  color: #4e342e;
+  border: 1px solid rgba(255, 193, 112, 0.4);
+}
+
+/* Make sure it's draggable-friendly */
+.access-btn:active {
+  transform: scale(0.97);
+}
+
+/* ==============================
+   Home Page
+   ============================== */
+.home-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  text-align: center;
+  padding: 40px 0;
+}
+
+.home-logo {
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 12px 35px rgba(37, 99, 235, 0.15);
+  border: 6px solid rgba(37, 99, 235, 0.08);
+  background-color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.home-logo img {
+  width: 95%;
+  height: auto;
+  object-fit: contain;
+}
+.home-logo:hover {
+  transform: scale(1.04);
+  box-shadow: 0 16px 40px rgba(37, 99, 235, 0.25);
+}
+
+.home-title {
+  font-size: 32px;
+  font-weight: 800;
+  margin: 0;
+  color: #111;
+}
+
+.subtle {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* ==============================
+   Buttons
+   ============================== */
+.big-btn {
+  padding: 14px 26px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 16px;
+  transition: transform 0.25s;
+  box-shadow: var(--shadow);
+}
+.big-btn:hover { transform: translateY(-3px); }
+
+.teacher {
+  background: linear-gradient(90deg, #ff7a59, #ff9d78);
+  color: #fff;
+}
+.student {
+  background: linear-gradient(90deg, #2563eb, #63a4ff);
+  color: #fff;
+}
+
+/* ==============================
+   Pages & Cards
+   ============================== */
+.page {
+  display: none;
+  background: #ffffffcc;
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  margin-top: 14px;
+}
+.page.active { display: block; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.card {
+  background: var(--card-bg);
+  padding: 14px;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s ease;
+}
+.card:hover { transform: translateY(-5px); }
+
+/* ==============================
+   Uploads, Exams, and Footer
+   ============================== */
+.upload-area {
+  border: 2px dashed rgba(0, 0, 0, 0.06);
+  padding: 12px;
+  border-radius: 10px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.progress {
+  height: 10px;
+  background: #eee;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+.progress > i {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-warm));
+  transition: width 0.3s;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 13px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+footer img { height: 48px; }
+
+/* 🔐 Teacher Pages (Login + Portal) */
+#teacherLoginPage,
+#teacherPage {
+  display: none;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.35s ease;
+}
+
+#teacherLoginPage.active,
+#teacherPage.active {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==============================
+   Contact Form
+   ============================== */
+#contactForm input,
+#contactForm textarea {
+  border: 1px solid rgba(0,0,0,0.1);
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 14px;
+  font-family: var(--font-sans);
+}
+#contactForm button {
+  align-self: flex-start;
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+#contactForm button:hover { background: #1e4fd8; }
+
+blockquote {
+  background: rgba(37,99,235,0.05);
+  padding: 10px;
+  border-radius: 8px;
+}
+
+/* ==============================
+   Responsive
+   ============================== */
+@media (max-width: 800px) {
+  .shell { padding: 18px; }
+  .home-logo { width: 300px; height: 300px; }
+  .access-panel { width: 90%; left: 5%; top: 56px; }
+  nav.top { flex-wrap: wrap; }
+}
+
+/* ==============================
+   ♨️ Warm + Dark Theme Overrides
+   ============================== */
+body[data-theme="warm"] .shell {
+  background: linear-gradient(135deg, #fff7e6, #ffe8cc);
+  border-color: rgba(255, 193, 112, 0.3);
+}
+
+body[data-theme="dark"] .shell {
+  background: #1e293b;
+  color: #f8fafc;
+  border-color: rgba(255,255,255,0.1);
+}
+
+body[data-theme="dark"] .card {
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+/* 🌤 Warm Theme Enhancement — Frosted Inner Glow */
+body[data-theme="warm"] .shell {
+  background: rgba(255, 248, 235, 0.75);
+  backdrop-filter: blur(8px) saturate(1.2);
+  border: 1px solid rgba(255, 193, 112, 0.4);
+  box-shadow: 0 10px 35px rgba(255, 180, 90, 0.25);
+}
+
+body[data-theme="warm"] .card {
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 6px 20px rgba(255, 193, 112, 0.15);
+}
+/* ==============================
+   ♿ Accessibility Panel — Theme Fix
+   ============================== */
+
+/* General improvements */
+.access-panel {
+  background: rgba(255, 255, 255, 0.95);
+  color: #111;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+  transition: background 0.4s, color 0.4s;
+}
+
+.access-panel input,
+.access-panel select,
+.access-panel label {
+  color: inherit;
+}
+
+/* 🔥 Warm Theme */
+body[data-theme="warm"] .access-panel {
+  background: rgba(255, 249, 230, 0.95);
+  color: #4e342e;
+  border: 1px solid rgba(255, 193, 112, 0.4);
+  box-shadow: 0 6px 20px rgba(255, 180, 90, 0.3);
+}
+
+/* 🌙 Dark Theme */
+body[data-theme="dark"] .access-panel {
+  background: rgba(30, 41, 59, 0.9);
+  color: #f1f5f9;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+body[data-theme="dark"] .access-panel input[type="range"]::-webkit-slider-thumb {
+  background: #3b82f6;
+}
+
+body[data-theme="dark"] .access-panel button {
+  background: linear-gradient(90deg, #2563eb, #3b82f6);
+  color: white;
+  border: none;
+}
+
+/* ♿ Accessibility Toggle Button */
+.access-btn {
+  background: rgba(255, 255, 255, 0.9);
+  color: #111;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  font-weight: 600;
+}
+
+body[data-theme="dark"] .access-btn {
+  background: rgba(30, 41, 59, 0.95);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+body[data-theme="warm"] .access-btn {
+  background: rgba(255, 248, 235, 0.9);
+  color: #4e342e;
+  border: 1px solid rgba(255, 193, 112, 0.4);
+}
+/* ==============================
+   🎨 Accessibility Controls — Themed Sliders & Checkboxes
+   ============================== */
+
+/* Default (Light Theme) */
+.access-panel input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #2563eb, #63a4ff);
+  outline: none;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.access-panel input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #2563eb;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+.access-panel input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+/* Checkbox base */
+.access-panel input[type="checkbox"] {
+  accent-color: #2563eb;
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  transition: accent-color 0.3s;
+}
+
+/* 🌙 Dark Theme */
+body[data-theme="dark"] .access-panel input[type="range"] {
+  background: linear-gradient(90deg, #3b82f6, #60a5fa);
+}
+body[data-theme="dark"] .access-panel input[type="range"]::-webkit-slider-thumb {
+  background: #60a5fa;
+}
+body[data-theme="dark"] .access-panel input[type="checkbox"] {
+  accent-color: #60a5fa;
+}
+
+/* 🔥 Warm Theme */
+body[data-theme="warm"] .access-panel input[type="range"] {
+  background: linear-gradient(90deg, #ff7a59, #ffb36c);
+}
+body[data-theme="warm"] .access-panel input[type="range"]::-webkit-slider-thumb {
+  background: #ff7a59;
+}
+body[data-theme="warm"] .access-panel input[type="checkbox"] {
+  accent-color: #ff7a59;
+}
+
+/* Accessibility Close Button Match */
+body[data-theme="dark"] .access-panel button {
+  background: linear-gradient(90deg, #3b82f6, #60a5fa);
+  color: white;
+}
+body[data-theme="warm"] .access-panel button {
+  background: linear-gradient(90deg, #ff7a59, #ffb36c);
+  color: #fff;
+}
+.access-panel button:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+/* ==========================
+   🧊 Custom Confirm Modal
+   ========================== */
+.confirm-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  animation: fadeIn 0.25s ease;
+}
+.confirm-modal.show { display: flex; }
+
+.confirm-box {
+  background: var(--card-bg);
+  color: var(--text);
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.25);
+  max-width: 380px;
+  width: 90%;
+  text-align: center;
+  animation: popUp 0.25s ease;
+}
+
+.confirm-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.btn.yes {
+  background: var(--accent);
+  color: #fff;
+}
+.btn.no {
+  background: #ccc;
+  color: #111;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes popUp {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+#examTimerDisplay {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-top: 10px;
+  text-align: center;
+}
+
+#submissionsList .card {
+  border-left: 4px solid var(--accent);
+  transition: 0.3s ease;
+}
+#submissionsList .card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+/* ==========================
+   🧾 Exam Builder Styling
+   ========================== */
+
+.exam-builder {
+  background: #fffefc;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  margin-top: 15px;
+}
+
+.exam-meta {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.exam-meta input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+.exam-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.questions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+/* Each question box */
+.q-row {
+  background: #fafafa;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 15px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+
+.q-row strong {
+  font-size: 16px;
+  color: #2b3a55;
+}
+
+.q-row textarea,
+.q-row input[type="text"] {
+  width: 100%;
+  margin-top: 8px;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  resize: vertical;
+}
+
+.q-row select {
+  margin-top: 8px;
+  padding: 6px;
+  border-radius: 6px;
+}
+
+.q-row button.btn {
+  float: right;
+  background: #ff6f61;
+  color: #fff;
+  border: none;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.q-row button.btn:hover {
+  background: #e55d4f;
+}
+
+.btn.primary {
+  background: #1976d2;
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 16px;
+}
+
+.btn.primary:hover {
+  background: #135ca3;
+}
+
+#uploadProgressBar {
+  height: 8px;
+  background: linear-gradient(90deg, #2196f3, #42a5f5);
+  border-radius: 4px;
+  transition: width 0.2s ease-in-out;
+}
+
+#selectedFiles li {
+  margin-bottom: 4px;
+  color: #333;
+}
+
+body.warm #uploadPreview div {
+  background: #fff7ed;
+  border-color: #ffcc80;
+}
+/* ==========================
+   🌐 Navbar + Footer Theme Adaptation
+   ========================== */
+
+/* Default (Bright Mode) */
+body.bright header,
+body.bright footer {
+  background: #ffffff;
+  color: #222;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* 🔆 Warm Mode */
+body.warm header,
+body.warm footer {
+  background: #fff1da;
+  color: #4e342e;
+  border-color: #ffc67b;
+  box-shadow: 0 2px 5px rgba(255, 165, 0, 0.15);
+}
+
+body.warm nav button {
+  background: #ffe8c5;
+  color: #4e342e;
+  border: 1px solid #ffc67b;
+}
+
+body.warm nav button.active {
+  background: #ffb74d;
+  color: #fff;
+}
+
+/* 🌙 Dark Mode */
+body.dark header,
+body.dark footer {
+  background: #1e1e1e;
+  color: #ddd;
+  border-color: #333;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+}
+
+body.dark nav button {
+  background: #2c2c2c;
+  color: #ccc;
+  border: 1px solid #444;
+}
+
+body.dark nav button.active {
+  background: #1976d2;
+  color: #fff;
+}
+
+/* 🧩 Adjust Navbar Buttons (All Themes) */
+nav button {
+  transition: all 0.3s ease;
+  border-radius: 6px;
+  padding: 6px 14px;
+}
+
+nav button:hover {
+  transform: translateY(-2px);
+}
+
+/* Footer Consistency */
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 22px;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  font-size: 14px;
+}
+
+footer img {
+  height: 40px;
+  border-radius: 50%;
+}
+#teacherSearch, #studentSearch {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  width: 70%;
+}
+
+#filterCat, #studentFilter {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+/* ==============================
+   🔧 Upload Status Visibility Fix
+   ============================== */
+.upload-status {
+  display: block;
+  margin-top: 6px;
+  font-style: italic;
+  font-size: 14px;
+  color: #444;
+  background: #fffbea;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px dashed #f2c97d;
+  width: fit-content;
+}
+
+#uploadList {
+  overflow: visible !important;
+  min-height: 24px;
+}

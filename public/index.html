@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Ed Connect</title>
+<meta name="description" content="Ed Connect — inclusive learning web app for Talipapa High School" />
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+  <div class="app">
+    <div class="shell">
+
+      <!-- ==========================
+           HEADER + NAVIGATION
+      =========================== -->
+      <header class="header-row">
+        <div class="logo-wrap">
+          <img src="assets/logo.png" alt="Ed Connect Logo" class="logo-banner">
+          <div>
+            <h2 style="margin:0;">Ed Connect</h2>
+            <div class="crest">Talipapa High School, Caloocan City</div>
+          </div>
+        </div>
+
+        <!-- ✅ Navigation buttons (linked to JS) -->
+        <nav class="top">
+          <button id="navHome" class="active">Home</button>
+          <button id="navTeacher">Teacher</button>
+          <button id="navStudent">Student</button>
+          <button id="navAbout">About</button>
+          <button id="navContact">Contact</button>
+        </nav>
+      </header>
+
+      <hr style="border:none;border-top:1px solid rgba(0,0,0,0.05);margin-bottom:20px;">
+
+      <!-- ==========================
+           PAGES
+      =========================== -->
+
+      <!-- 🏠 HOME PAGE -->
+      <div id="homePage" class="page active">
+        <section class="home-hero">
+          <div class="home-logo">
+            <img src="assets/center-logo.png" alt="Ed Connect Logo">
+          </div>
+          <h1 class="home-title">Ed Connect</h1>
+          <p class="subtle">A Bridge That Empowers Every Learner.</p>
+          <div style="display:flex;gap:18px;margin-top:10px;">
+            <button id="goTeacher" class="big-btn teacher">👩‍🏫 TEACHER</button>
+            <button id="goStudent" class="big-btn student">🎓 STUDENT</button>
+          </div>
+        </section>
+      </div>
+      
+<!-- 🔐 TEACHER LOGIN PAGE -->
+<div id="teacherLoginPage" class="page">
+  <h2>Teacher Login</h2>
+  <p class="subtle">Please sign in to access the Teacher Portal.</p>
+
+  <div class="card" style="padding: 20px; max-width: 400px; margin: 20px auto;">
+    <form id="teacherLoginForm" style="display: flex; flex-direction: column; gap: 10px;">
+      <input type="text" id="teacherUsername" placeholder="Username" required />
+      <input type="password" id="teacherPassword" placeholder="Password" required />
+      <button type="submit" class="btn">Login</button>
+    </form>
+    <div id="loginFeedback" class="small-note" style="margin-top: 10px;"></div>
+  </div>
+</div>
+
+<!-- 👩‍🏫 TEACHER PAGE -->
+<div id="teacherPage" class="page">
+  <div style="display: flex; justify-content: space-between; align-items: center;">
+    <h2>Teacher Portal</h2>
+    <button id="logoutBtn" class="btn" style="background:#ff7a59;">Logout</button>
+  </div>
+  <p class="subtle">Manage uploads, create exams, and view submissions.</p>
+
+  <!-- 🗂️ Upload Section -->
+  <section class="upload-area" style="margin-top: 10px;">
+    <h3>📁 Upload Learning Materials</h3>
+    <div style="margin-top: 8px;">
+      <input type="file" id="fileInput" multiple hidden />
+      <button id="pickFiles" class="btn">Choose Files</button>
+      <button id="startUpload" class="btn">Upload</button>
+      <button id="clearUploads" class="btn">Clear Failed</button>
+    </div>
+    <div class="progress"><i id="demoProg"></i></div>
+    <div id="uploadBanner" style="margin-top: 10px;"></div>
+  </section>
+
+  <hr style="margin: 20px 0;">
+
+  <!-- 📚 Uploaded Files -->
+  <section>
+    <h3>📂 Uploaded Files</h3>
+    <div style="margin-bottom: 10px;">
+      <input id="teacherSearch" placeholder="Search files..." />
+      <select id="filterCat">
+  <option value="all">All Categories</option>
+  <option value="Documents">Documents</option>
+  <option value="Videos">Videos</option>
+  <option value="Photos">Photos</option>
+  <option value="Audio">Audio</option>
+  <option value="Results">Results</option>
+</select>
+
+    </div>
+    <div id="teacherCards" class="grid"></div>
+  </section>
+
+  <hr style="margin: 20px 0;">
+
+  <!-- 🧮 Exam Builder (Redesigned) -->
+<section class="exam-builder">
+  <h3>🧾 Exam Builder</h3>
+
+  <div class="exam-meta">
+    <input id="examTitle" placeholder="Exam Title" />
+    <input id="examTimer" type="number" placeholder="Timer (seconds)" />
+  </div>
+
+  <div class="exam-toolbar">
+    <button id="addMCQ" class="btn">➕ Multiple Choice</button>
+    <button id="addTF" class="btn">➕ True/False</button>
+    <button id="addID" class="btn">➕ Identification</button>
+    <button id="addEssay" class="btn">➕ Essay</button>
+    <button id="addMath" class="btn">➕ Math Problem</button>
+  </div>
+
+  <div id="questionsList" class="questions-list"></div>
+
+  <button id="saveExam" class="btn primary">💾 Save Exam</button>
+</section>
+
+
+  <hr style="margin: 20px 0;">
+
+  <!-- 🧠 Exams List -->
+  <section>
+    <h3>📋 Created Exams</h3>
+    <div id="examsList" class="grid"></div>
+  </section>
+
+  <hr style="margin: 20px 0;">
+
+ <!-- 🧾 Student Submissions -->
+<section id="submissionsSection">
+  <h3>🧾 Student Submissions</h3>
+
+  <!-- 🔍 Filter Bar -->
+  <div class="filter-bar" style="margin-bottom: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+    <input 
+      id="submissionSearch" 
+      type="text" 
+      placeholder="Search by name..." 
+      style="padding: 5px; min-width: 160px;"
+    />
+    
+    <input 
+      id="submissionDate" 
+      type="date" 
+      style="padding: 5px;"
+    />
+
+    <select id="submissionSort" style="padding: 5px;">
+      <option value="newest">Newest First</option>
+      <option value="oldest">Oldest First</option>
+      <option value="highest">Highest Score</option>
+      <option value="lowest">Lowest Score</option>
+    </select>
+
+    <button id="clearFilters" class="btn" style="padding: 5px 10px;">Clear Filters</button>
+  </div>
+
+  <!-- 📋 List of submissions -->
+  <div id="submissionsList" class="grid"></div>
+</section>
+</div>
+
+
+      <!-- 🎓 STUDENT PAGE -->
+<div id="studentPage" class="page">
+  <h2>Student Portal</h2>
+  <p class="subtle">Access uploaded learning materials and take available exams.</p>
+
+  <!-- 📘 Learning Materials -->
+  <section style="margin-top: 10px;">
+    <h3>📚 Learning Materials</h3>
+    <div style="margin-bottom: 10px;">
+      <input id="studentSearch" placeholder="Search materials..." />
+      <select id="studentFilter">
+  <option value="all">All Categories</option>
+  <option value="Documents">Documents</option>
+  <option value="Videos">Videos</option>
+  <option value="Photos">Photos</option>
+  <option value="Audio">Audio</option>
+  <option value="Results">Results</option>
+</select>
+
+    </div>
+    <div id="studentCards" class="grid"></div>
+  </section>
+
+  <hr style="margin: 20px 0;">
+
+  <!-- 🧠 Take Exam -->
+  <section>
+    <h3>🧩 Take an Exam</h3>
+    <div style="margin-top: 10px;">
+      <input id="studentName" placeholder="Your Name" style="width: 60%; padding: 8px;" />
+      <select id="availableExams" style="width: 35%; padding: 8px;">
+        <option value="">Select Exam</option>
+      </select>
+      <button id="startExam" class="btn" style="margin-left: 8px;">Start Exam</button>
+    </div>
+  </section>
+
+  <!-- 🧾 Exam Area -->
+  <div id="examArea" style="display:none; margin-top: 20px;"></div>
+  <div id="examTimerDisplay" style="margin-top: 10px; font-weight: bold;"></div>
+</div>
+
+      <!-- 🏫 ABOUT PAGE -->
+<div id="aboutPage" class="page">
+  <h2>About Ed Connect</h2>
+  <p class="subtle">A Bridge That Empowers Every Learner.</p>
+
+  <section style="margin-top: 20px;">
+    <div class="card" style="padding: 20px;">
+      <p>
+        <strong>Ed Connect</strong> is an inclusive learning platform developed by 
+        <b>Talipapa High School</b> in Caloocan City. 
+        It empowers teachers and students by providing a unified digital space for accessible learning materials, 
+        interactive assessments, and equitable opportunities for every learner.
+      </p>
+      <p>
+        This system is designed with <b>Equity, Diversity, and Inclusion (EDI)</b> in mind — ensuring 
+        that all students, regardless of background or ability, can access, learn, and succeed together.
+      </p>
+      <blockquote style="font-style: italic; color: var(--muted); border-left: 4px solid var(--accent); padding-left: 10px;">
+        “Connecting Minds, Embracing Differences, Empowering Success — The Talipapa Way!”
+      </blockquote>
+      <p>
+        Developed and maintained by the <b>Talipapa High School ICT Development Team</b> 
+        under the Department of Education, Philippines.
+      </p>
+    </div>
+  </section>
+</div>
+
+
+      <!-- 💬 CONTACT PAGE -->
+<div id="contactPage" class="page">
+  <h2>Contact Us</h2>
+  <p class="subtle">We’d love to hear from you. Reach out for support, suggestions, or collaborations.</p>
+
+  <section style="margin-top: 20px;">
+    <div class="card" style="padding: 20px;">
+      <p><strong>📍 Address:</strong><br> Talipapa High School, Caloocan City, Philippines</p>
+      <p><strong>📧 Email:</strong><br> <a href="mailto:525000970@ntc.edu.ph">525000970@ntc.edu.ph</a></p>
+      <p><strong>☎️ Contact Number:</strong><br> 09687688841</p>
+      <p><strong>🌐 Facebook:</strong><br> <a href="https://facebook.com/TalipapaHighSchool" target="_blank">facebook.com/TalipapaHighSchool</a></p>
+    </div>
+
+    <div class="card" style="margin-top: 20px; padding: 20px;">
+      <h3>Send us a message</h3>
+      <form id="contactForm" style="display: flex; flex-direction: column; gap: 10px; margin-top: 10px;">
+        <input type="text" id="contactName" placeholder="Your Name" required>
+        <input type="email" id="contactEmail" placeholder="Your Email" required>
+        <textarea id="contactMessage" placeholder="Your Message" rows="4" required></textarea>
+        <button type="submit" class="btn">Send Message</button>
+      </form>
+      <div id="contactFeedback" class="small-note" style="margin-top: 8px;"></div>
+    </div>
+  </section>
+</div>
+
+      <!-- ==========================
+           FOOTER
+      =========================== -->
+      <footer>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <img src="assets/logo-talipapa.png" alt="Talipapa High School Seal">
+          <span>Talipapa High School</span>
+        </div>
+        <span>© Talipapa High School — Ed Connect</span>
+      </footer>
+
+    </div>
+  </div>
+
+  <!-- ==========================
+       Accessibility Elements
+  =========================== -->
+  <button id="accessToggle" class="access-btn">Accessibility</button>
+  <div id="accessPanel" class="access-panel">
+    <div class="row"><label>Text Size</label><input id="textSize" type="range" min="12" max="24"></div>
+    <div class="row"><label>High Contrast</label><input id="highContrast" type="checkbox"></div>
+    <div class="row"><label>Theme</label>
+      <select id="themeMode">
+        <option value="bright">Bright</option>
+        <option value="dark">Dark</option>
+        <option value="warm">Warm</option>
+      </select>
+    </div>
+    <div class="row"><label>Zoom</label><input id="zoomControl" type="range" min="80" max="140"></div>
+    <button id="hidePanel" class="btn">Close Panel</button>
+  </div>
+
+  <!-- ==========================
+       Script
+  =========================== -->
+  <script src="script.js" defer></script>
+<script>
+const contactForm = document.getElementById('contactForm');
+const contactFeedback = document.getElementById('contactFeedback');
+
+if (contactForm) {
+  contactForm.onsubmit = (e) => {
+    e.preventDefault();
+    contactFeedback.textContent = '📨 Sending message...';
+    setTimeout(() => {
+      contactFeedback.textContent = '✅ Message sent! Thank you for reaching out.';
+      contactForm.reset();
+    }, 1000);
+  };
+}
+</script>
+
+<!-- 🔔 Custom Confirm Modal -->
+<div id="confirmModal" class="confirm-modal">
+  <div class="confirm-box">
+    <h3 id="confirmTitle">Confirm Action</h3>
+    <p id="confirmMessage">Are you sure you want to delete this exam?</p>
+    <div class="confirm-actions">
+      <button id="confirmYes" class="btn yes">Yes</button>
+      <button id="confirmNo" class="btn no">Cancel</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

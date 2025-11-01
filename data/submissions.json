@@ -1,0 +1,171 @@
+[
+  {
+    "id": 1761919206749,
+    "student": "Roby Garcia",
+    "examId": 1761901386172,
+    "title": "T.L.E 2nd Quarter",
+    "date": "2025-10-31T14:00:06.749Z",
+    "answers": [
+      {
+        "question": "It is a sweet product with soft, sweet food made from a mixture of flour,\nshortening, eggs, sugar and other ingredients, baked and decorated.",
+        "answer": "Cakes"
+      },
+      {
+        "question": "Cakes are one of the sweet products that we usually see when there is a\ncelebration. It has also variety in sizes. What do you call the process in which\nyou fitting together the component parts to form a three-layered cake?",
+        "answer": "Gateau"
+      },
+      {
+        "question": "What is the German word for multi-layered cake?",
+        "answer": "Assembling"
+      },
+      {
+        "question": "What is sweet cake leavened with beaten egg foam or also called génoise?",
+        "answer": "Angel Food Cake"
+      },
+      {
+        "question": "This is a French word pertaining to a two-layer sponge cake type of cake.",
+        "answer": "Gateau"
+      },
+      {
+        "question": "Why is it important to sift flour in preparing cakes?",
+        "answer": "To make it tastier"
+      },
+      {
+        "question": "Packing firmly is one of the procedures measuring what ingredients?",
+        "answer": "Solid Fats"
+      }
+    ]
+  },
+  {
+    "id": 1761966370098,
+    "student": "Roby Garcia",
+    "examId": 1761901386172,
+    "title": "T.L.E 2nd Quarter",
+    "date": "2025-11-01T03:06:10.098Z",
+    "answers": [
+      {
+        "question": "It is a sweet product with soft, sweet food made from a mixture of flour,\nshortening, eggs, sugar and other ingredients, baked and decorated.",
+        "answer": "Cakes"
+      },
+      {
+        "question": "Cakes are one of the sweet products that we usually see when there is a\ncelebration. It has also variety in sizes. What do you call the process in which\nyou fitting together the component parts to form a three-layered cake?",
+        "answer": "Assembling"
+      },
+      {
+        "question": "What is the German word for multi-layered cake?",
+        "answer": "Torte"
+      },
+      {
+        "question": "What is sweet cake leavened with beaten egg foam or also called génoise?",
+        "answer": "Sponge Cake"
+      },
+      {
+        "question": "This is a French word pertaining to a two-layer sponge cake type of cake.",
+        "answer": "Gateau"
+      },
+      {
+        "question": "Why is it important to sift flour in preparing cakes?",
+        "answer": "Prevent clumps"
+      },
+      {
+        "question": "Packing firmly is one of the procedures measuring what ingredients?",
+        "answer": "Dry Ingredients"
+      }
+    ]
+  },
+  {
+    "id": 1762005252465,
+    "student": "Roby Garcia",
+    "examId": 1761901386172,
+    "title": "T.L.E 2nd Quarter",
+    "date": "2025-11-01T13:54:12.465Z",
+    "answers": [
+      {
+        "question": "It is a sweet product with soft, sweet food made from a mixture of flour,\nshortening, eggs, sugar and other ingredients, baked and decorated.",
+        "answer": "Cakes"
+      },
+      {
+        "question": "Cakes are one of the sweet products that we usually see when there is a\ncelebration. It has also variety in sizes. What do you call the process in which\nyou fitting together the component parts to form a three-layered cake?",
+        "answer": "Assembling"
+      },
+      {
+        "question": "What is the German word for multi-layered cake?",
+        "answer": "Torte"
+      },
+      {
+        "question": "What is sweet cake leavened with beaten egg foam or also called génoise?",
+        "answer": "Sponge Cake"
+      },
+      {
+        "question": "This is a French word pertaining to a two-layer sponge cake type of cake.",
+        "answer": "Gateau"
+      },
+      {
+        "question": "Why is it important to sift flour in preparing cakes?",
+        "answer": "Prevent clumps"
+      },
+      {
+        "question": "Packing firmly is one of the procedures measuring what ingredients?",
+        "answer": "Liquid Ingredients"
+      }
+    ]
+  },
+  {
+    "id": 1762017341126,
+    "student": "Darlyn Mae Garcia",
+    "examId": 1762017035055,
+    "title": "LAST TEST",
+    "date": "2025-11-01T17:15:41.126Z",
+    "answers": [
+      {
+        "question": "LAST",
+        "answer": "true"
+      },
+      {
+        "question": "TEST",
+        "answer": "false"
+      },
+      {
+        "question": "FINAL",
+        "answer": "false"
+      },
+      {
+        "question": "BUFF",
+        "answer": "false"
+      },
+      {
+        "question": "FIXED",
+        "answer": "true"
+      }
+    ]
+  },
+  {
+    "id": 1762020626540,
+    "student": "jack n jill",
+    "examId": 1762017035055,
+    "title": "LAST TEST",
+    "date": "2025-11-01T18:10:26.540Z",
+    "answers": [
+      {
+        "question": "LAST",
+        "answer": "false"
+      },
+      {
+        "question": "TEST",
+        "answer": "true"
+      },
+      {
+        "question": "FINAL",
+        "answer": "false"
+      },
+      {
+        "question": "BUFF",
+        "answer": "true"
+      },
+      {
+        "question": "FIXED",
+        "answer": "false"
+      }
+    ]
+  }
+]
